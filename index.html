@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Trilha Bíblica</title>
+<title>Prossigo</title>
 <meta name="theme-color" content="#0c0e1c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Trilha">
+<meta name="apple-mobile-web-app-title" content="Prossigo">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&family=Orbitron:wght@600;800&display=swap">
 <style>
 :root{--bg:#f2efe9;--card:#ffffff;--tx:#15151a;--mu:#76726b;--ac:#d4a24c;--acD:#a87a2e;--sage2:#5f8f74;--sageD:#3f6b53;--sun:#d4a24c;--sunD:#a87a2e;--ln:#e4dfd5;--lnD:#cfc8ba;--sunT:#d4a24c26;--sageT:#5f8f7426;--btn:#15151a;--btnT:#f4efe6;--fd:'Bricolage Grotesque',system-ui,sans-serif;--fn:'Orbitron','Bricolage Grotesque',sans-serif;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -23,6 +23,7 @@ main{max-width:520px;margin:0 auto;padding:0 16px 24px}
 .hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:12px 0}
 .who{display:flex;align-items:center;gap:10px}
 .who b{display:block;font:700 16px var(--fd);line-height:1.1}
+.logo{display:block;border-radius:11px;flex:none}
 .av{width:40px;height:40px;border-radius:50%;background:var(--tx);color:var(--bg);display:grid;place-items:center;font:700 17px var(--fd)}
 .chips{display:flex;align-items:center;gap:8px}
 .chip{display:flex;align-items:center;gap:5px;padding:7px 13px;border-radius:20px;border:1px solid var(--lnD);font:700 13px 'DM Sans'}
@@ -222,6 +223,19 @@ a{color:var(--ac);font-weight:700}
 @keyframes sh{50%{fill-opacity:.72}}
 .vit .nw{animation:nw 1.6s ease-in-out infinite}
 @keyframes nw{50%{fill-opacity:.55;stroke:#fff}}
+
+.aibtn{display:block;width:100%;margin-top:10px;background:none;border:1px solid #f4efe655;color:#f4efe6;border-radius:40px;padding:11px;font:600 14px 'DM Sans',sans-serif;cursor:pointer}
+.aihead{flex:1}.aihead b{display:block;font:700 20px var(--fd);line-height:1.1}
+.msg{margin-bottom:12px;max-width:94%}
+.msg.u{margin-left:auto;background:var(--btn);color:var(--btnT);border-radius:20px 20px 6px 20px;padding:10px 14px;font-weight:600;width:fit-content}
+.msg.a{background:var(--card);border-radius:20px 20px 20px 6px;padding:14px 16px;white-space:pre-wrap;line-height:1.55;width:fit-content}
+.msg.a em{color:var(--mu)}
+.msg .sv{display:block;margin-top:10px;background:none;border:1px solid var(--lnD);color:var(--tx);border-radius:20px;padding:6px 12px;font:600 12px 'DM Sans',sans-serif;cursor:pointer;white-space:normal}
+.qc{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+.qc button{flex:none;border:1px solid var(--lnD);background:none;color:var(--tx);border-radius:30px;padding:8px 14px;font:600 13px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.aiin{display:flex;gap:8px;align-items:center}
+.aiin input{margin:0;flex:1}
+.aiin button{width:50px;height:50px;border:0;border-radius:50%;background:var(--ac);color:#15151a;font-size:22px;cursor:pointer;flex:none}
 </style>
 </head>
 <body>
@@ -247,7 +261,7 @@ S.cur=S.trails.length?(new Date().getFullYear()>=2027?"t27":"t26"):null;S.v=3;sa
 if(!S.trails)S.trails=[];
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
-let tab="trilha",dt="words",os=null,ar="Casa",openU=null,L=null,P=null,W=null,Q=null;
+let tab="trilha",dt="words",os=null,ar="Casa",openU=null,L=null,P=null,W=null,Q=null,A=null;
 const today=()=>iso(new Date());
 const nextI=()=>{for(let i=0;i<TOT;i++)if(!S.done[i])return i;return TOT-1};
 const dn=()=>Object.keys(S.done).length;
@@ -261,6 +275,7 @@ function streak(){const ds=new Set(Object.values(S.done));let d=new Date(),n=0;i
 function sound(big){if(S.mute)return;try{const C=new(window.AudioContext||window.webkitAudioContext)(),ns=big?[523,659,784,1047]:[659,880];ns.forEach((f,k)=>{const o=C.createOscillator(),g=C.createGain();o.type="triangle";o.frequency.value=f;o.connect(g);g.connect(C.destination);const t=C.currentTime+k*.11;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.start(t);o.stop(t+.32)})}catch(e){}}
 function sparks(x,y,n=16){const c=["#d4a24c","#f1ece3","#5f8f74","#c9743f"];for(let i=0;i<n;i++){const e=document.createElement("i");e.className="sp";const a=Math.random()*6.28,r=30+Math.random()*120;e.style.cssText=`left:${x}px;top:${y}px;background:${c[i%c.length]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r-70}px;--r:${Math.random()*360}deg`;document.body.appendChild(e);setTimeout(()=>e.remove(),1400)}}
 function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2500)}
+const LOGO=w=>`<svg class="logo" width="${w}" height="${w}" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#0c0e1c"/><g fill="none" stroke="#d4a24c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M32 88V20H54a18 18 0 0 1 0 36H32"/><path d="M52 70l10 10-10 10M68 70l10 10-10 10"/></g></svg>`;
 const MARK=w=>`<svg width="${w}" height="${w}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 41C8 31 24 34 25 25S14 15 24 10 38 9 40 8"/><circle cx="40" cy="8" r="3.5" fill="currentColor"/></svg>`;
 const DONE=w=>`<svg class="done" width="${w}" height="${w}" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="28" stroke="#d4a24c" stroke-width="3.5"/><path d="M20 33l8 8 16-17" stroke="#d4a24c" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const SUN='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>';
@@ -330,14 +345,14 @@ if(L.s===5){const b=CH[i].b;const tr=curTr();if(tr&&trDone(tr)===trIdx(tr).lengt
 if(!L.was){gain(10)}sound(true)}
 save();drawOv()}
 function undoRead(){delete S.done[L.i];save();L=null;document.getElementById("ov").innerHTML="";render()}
-function closeOv(){L=null;P=null;W=null;Q=null;document.getElementById("ov").innerHTML="";render()}
+function closeOv(){L=null;P=null;W=null;Q=null;A=null;document.getElementById("ov").innerHTML="";render()}
 const STEPS=[
  ["Hora de ler","Leia com calma. Quando terminar, volte aqui."],
  ["Alguma palavra nova?","Anote uma palavra que você não conhecia."],
  ["Algum versículo marcou?","Guarde aquele que tocou seu coração."],
  ["Quem apareceu?","Registre um personagem deste capítulo."],
  ["Como aplicar na sua vida?","Uma coisa pequena para colocar em prática."]];
-function drawOv(){const ov=document.getElementById("ov");if(W){drawW();return}if(Q!==null){drawQ();return}
+function drawOv(){const ov=document.getElementById("ov");if(W){drawW();return}if(Q!==null){drawQ();return}if(A){drawA();return}
 if(L){const c=CH[L.i],s=L.s;let h=`<div class="ov"><div class="ovtop"><button class="ib" onclick="closeOv()" aria-label="Fechar">×</button><div class="pb"><i style="width:${s/5*100}%"></i></div></div>`;
 if(s<5){h+=`<div class="ovbody"><span class="cap">${s===0?"Leitura":"Passo "+s+" de 4"}</span><h2>${STEPS[s][0]}</h2><p class="sub">${STEPS[s][1]}</p>`;
 if(s===0)h+=`<div class="bigref"><div class="bn">${c.c}</div><div><span class="cap">Capítulo</span><div class="bt">${esc(B[c.b][0])}</div></div></div>${L.was?`<p class="sub">Você já leu este capítulo. <a href="#" onclick="undoRead();return false">Desmarcar leitura</a></p>`:""}`;
@@ -345,7 +360,7 @@ if(s===1)h+=`<input id="a1" placeholder="Palavra"><input id="a2" placeholder="O 
 if(s===2)h+=`<textarea id="b1" placeholder="Escreva o versículo"></textarea><input id="b2" placeholder="Por que ele marcou você?">`;
 if(s===3)h+=`<input id="c1" placeholder="Nome do personagem"><input id="c2" placeholder="Quem é e o que fez?">`;
 if(s===4)h+=`<div class="areas">${["Casa","Filhos","Trabalho","Liderança","Eu"].map(a=>`<button class="${ar===a?"on":""}" onclick="ar='${a}';this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${a}</button>`).join("")}</div><textarea id="e1" placeholder="O que esse capítulo me ensina?"></textarea>`;
-h+=`</div><div class="ovft"><button class="btn ${s===0?"":"g"}" onclick="lnext()">${s===0?(L.was?"Continuar":"Marcar como lido"):"Continuar"}</button>${s>0?`<button class="btn gh" onclick="lnext(1)">Pular</button>`:""}</div></div>`}
+h+=`</div><div class="ovft"><button class="btn ${s===0?"":"g"}" onclick="lnext()">${s===0?(L.was?"Continuar":"Marcar como lido"):"Continuar"}</button>${s>0?`<button class="btn gh" onclick="lnext(1)">Pular</button>`:""}${s===0&&AI?`<button class="btn gh" onclick="startAI(${L.i})">✦ Estudar com IA</button>`:""}</div></div>`}
 else{const st=streak();h+=`<div class="ovbody fin">${DONE(120)}<div style="height:14px"></div><span class="cap">${L.fin?"Marco alcançado":"Leitura registrada"}</span><h2>${L.fin||"Leitura concluída"}</h2><p class="sub">${L.fin?"Mais uma conquista na sua jornada.":"Mais um dia de leitura registrado."}</p><div class="st3"><div><b>+${L.xp}</b><small>XP</small></div><div><b>${st}</b><small>dias seguidos</small></div><div><b>${L.saved}</b><small>anotações</small></div></div></div><div class="ovft"><button class="btn g" onclick="closeOv()">Continuar</button></div></div>`;
 setTimeout(()=>{if(L&&!L.fx){L.fx=1;sparks(innerWidth/2,innerHeight/3,30)}},50)}
 ov.innerHTML=h;return}
@@ -403,12 +418,30 @@ const last=[...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-6+
 const tot=ia.length,dn2=ia.filter(i=>S.done[i]).length,pct=tot?Math.round(dn2/tot*100):0;
 let big="";
 if(tr&&c0===undefined)big=`<div class="tile wide hero"><i class="shp s1"></i><i class="shp s2"></i><span class="cap">${esc(tr.name)}</span><h3>Trilha concluída</h3><div class="sm">Você chegou ao fim do caminho.</div><button class="pbtn" onclick="newTrail()">Criar nova trilha<span class="arr">→</span></button></div>`;
-else if(tr){const c=CH[c0],bt=B[c.b][1],bp=((c.c-1)/bt*100).toFixed(0);big=`<div class="tile wide hero"><i class="shp s1"></i><i class="shp s2"></i><div class="hnum">${c.c}</div><span class="cap">${lockd?"Em breve":rt?"Leitura feita hoje":"Leitura de hoje"}</span><h3>${esc(B[c.b][0])}</h3><div class="sm">Capítulo ${c.c} de ${bt}</div><div class="tl"><span>1</span><div class="dl"><i style="left:${bp}%"></i></div><span>${bt}</span></div>${lockd?`<button class="pbtn" onclick="toast('Esta trilha começa em ${fmt(stDate(tr))}')">Começa em ${fmt(stDate(tr))}<span class="arr">→</span></button>`:`<button class="pbtn" onclick="startLesson(${c0})">${rt?"Ler o próximo":"Começar leitura"}<span class="arr">→</span></button>`}</div>`}
+else if(tr){const c=CH[c0],bt=B[c.b][1],bp=((c.c-1)/bt*100).toFixed(0);big=`<div class="tile wide hero"><i class="shp s1"></i><i class="shp s2"></i><div class="hnum">${c.c}</div><span class="cap">${lockd?"Em breve":rt?"Leitura feita hoje":"Leitura de hoje"}</span><h3>${esc(B[c.b][0])}</h3><div class="sm">Capítulo ${c.c} de ${bt}</div><div class="tl"><span>1</span><div class="dl"><i style="left:${bp}%"></i></div><span>${bt}</span></div>${lockd?`<button class="pbtn" onclick="toast('Esta trilha começa em ${fmt(stDate(tr))}')">Começa em ${fmt(stDate(tr))}<span class="arr">→</span></button>`:`<button class="pbtn" onclick="startLesson(${c0})">${rt?"Ler o próximo":"Começar leitura"}<span class="arr">→</span></button>`}${AI&&!lockd?`<button class="aibtn" onclick="startAI(${c0})">✦ Estudar este capítulo com IA</button>`:""}</div>`}
 const q=[["Ler 1 capítulo",readToday(),1],["Fazer 2 anotações",notesToday(),2],["Praticar 5 cartões",S.prac[today()]||0,5]],okn=q.filter(x=>x[1]>=x[2]).length,C=2*Math.PI*20;
 return`<div class="bento">${big}${tr?vitral(pct,dn2,tot):""}<div class="tile" style="background:#4a2c2a"><span class="cap">Sequência</span><div class="num">${streak()}<small> dias</small></div><div class="bars">${last.map(c=>`<i class="${c?"":"z"}" style="height:${c?Math.min(100,30+c*30):14}%"></i>`).join("")}</div></div><div class="tile" style="background:#2a2d4f"><span class="cap">Sua trilha</span><div class="num">${pct}<small>%</small></div><div class="bars asc">${[...Array(8)].map((_,i)=>`<i class="${(i+1)/8<=pct/100?"on":""}" style="height:${28+i*10}%"></i>`).join("")}</div></div><div class="tile wide tk"><div class="tkh"><div class="ring"><svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="#ffffff26" stroke-width="5"/><circle cx="24" cy="24" r="20" fill="none" stroke="#d4a24c" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(C*okn/3).toFixed(1)} ${C.toFixed(1)}"/></svg><span>${Math.round(okn/3*100)}%</span></div><div><span class="cap">Hoje</span><b>Metas do dia</b></div></div>${q.map(x=>{const ok=x[1]>=x[2];return`<div class="ti ${ok?"ok":""}"><i>${ok?"✓":""}</i>${x[0]}${x[2]>1?` <span style="margin-left:auto;opacity:.7">${Math.min(x[1],x[2])}/${x[2]}</span>`:""}</div>`}).join("")}</div></div>`}
 function openQ(b){Q=b;drawOv()}
 function drawQ(){const b=Q,nm=B[b],tr=curTr(),lockd=tr?new Date()<stDate(tr):false,c0=tr?trIdx(tr).find(i=>!S.done[i]):undefined,dd=bdone(b),gn=GI[b];
 document.getElementById("ov").innerHTML=`<div class="sbg" onclick="closeOv()"><div class="sheet" onclick="event.stopPropagation()"><div class="grab"></div><span class="cap">${gn}</span><h2>${esc(nm[0])}</h2><p class="sub">${dd} de ${nm[1]} capítulos lidos. Toque em um para ler.</p><div class="cg">${idxOf(b).map(i=>{const d=!!S.done[i],c=i===c0&&!d&&!lockd;return`<button class="ct ${d?"d":c?"c":lockd?"lk":""}" onclick="${lockd&&!d?"toast('Esta trilha começa em "+fmt(stDate(tr))+"')":"Q=null;startLesson("+i+")"}">${CH[i].c}</button>`}).join("")}</div></div></div>`}
+let AI=null;
+const AIQ=r=>[["Contexto","Explique o contexto histórico e o tema principal de "+r+"."],["Resumo","Faça um resumo de "+r+" em poucos pontos."],["Palavras difíceis","Quais palavras, costumes ou expressões de "+r+" costumam gerar dúvida? Explique de forma simples."],["Aplicar na vida","Como posso aplicar "+r+" na minha vida hoje, considerando casa, filhos, trabalho e liderança? Dê ideias práticas e pequenas."],["Reflexão","Faça 3 perguntas de reflexão sobre "+r+" para eu pensar e responder."],["Me testar","Me teste sobre "+r+": faça uma pergunta por vez, espere minha resposta e depois me dê um retorno curto."],["Ligação com Jesus","Que ligações "+r+" tem com Jesus ou com o Novo Testamento? Se não houver ligação clara, diga isso."]];
+const AIINS="Você é uma companheira de estudo bíblico para uma leitora cristã que lê um capítulo por dia. Responda sempre em português do Brasil, com linguagem clara e calorosa, em parágrafos curtos (ela lê no celular). Seja fiel ao texto bíblico: não invente versículos nem citações; se citar, use no máximo uma frase curta e indique a referência. Quando houver interpretações diferentes entre tradições cristãs, diga isso com respeito em vez de impor uma. Não use markdown pesado (sem tabelas nem títulos com #); listas simples com hífen são aceitas. Lembre que ela deve conferir na própria Bíblia. Seja objetiva: cerca de 180 palavras no máximo, a menos que ela peça mais.";
+function startAI(i){if(!AI)return;A={i,msgs:[],busy:false};drawOv()}
+function closeAI(){A=null;if(L||P){drawOv()}else{document.getElementById("ov").innerHTML="";render()}}
+function aiCtx(){const r=CH[A.i].ref,n=[];["words","verses","chars","apps"].forEach(k=>S[k].filter(x=>x.ref===r).forEach(x=>n.push(({words:"Palavra",verses:"Versículo",chars:"Personagem",apps:"Aplicação"})[k]+": "+x.t+(x.m?" — "+x.m:""))));
+return"Capítulo em estudo: "+r+"."+(n.length?" Anotações dela sobre este capítulo: "+n.join(" | ")+".":"")}
+async function askAI(q){if(!A||A.busy||!AI)return;const inp=document.getElementById("aq");q=(q||(inp?inp.value:"")).trim();if(!q)return;if(inp)inp.value="";
+A.msgs.push({r:"u",t:q});A.msgs.push({r:"a",t:""});A.busy=true;drawA();
+const hist=A.msgs.slice(0,-1).map((m,k)=>({role:m.r==="u"?"user":"assistant",content:k===0?AIINS+"\n\n"+aiCtx()+"\n\nPergunta dela: "+m.t:m.t})),last=A.msgs.length-1;
+try{const r=await AI(hist,{cache:false,onText:({text})=>{A.msgs[last].t=text;const el=document.getElementById("aiLast");if(el){el.textContent=text;const b=document.getElementById("aib");if(b)b.scrollTop=b.scrollHeight}}});A.msgs[last].t=r.text||A.msgs[last].t}
+catch(e){const c=e&&e.code;A.msgs[last].t=c==="not_granted"?"Você não autorizou o uso da IA neste app. Se quiser usar, permita quando o Claude perguntar.":c==="rate_limited"?"Muitas perguntas seguidas. Espere um pouco e tente de novo.":(A.msgs[last].t||"Não consegui responder agora. Tente de novo em instantes.")}
+A.busy=false;if(A)drawA()}
+function saveAI(k){const m=A.msgs[k];if(!m||!m.t)return;S.apps.unshift({t:m.t,m:"",ref:CH[A.i].ref,area:"IA",d:today()});save();toast("Guardado no diário")}
+function drawA(){const ov=document.getElementById("ov"),r=CH[A.i].ref,qs=AIQ(r),chips=qs.map((x,k)=>`<button onclick="askAI(AIQ(CH[A.i].ref)[${k}][1])">${x[0]}</button>`).join("");
+const body=A.msgs.length?A.msgs.map((m,k)=>m.r==="u"?`<div class="msg u">${esc(m.t)}</div>`:`<div class="msg a"><span ${k===A.msgs.length-1?'id="aiLast"':""}>${m.t?esc(m.t):""}</span>${!m.t&&A.busy?"<em>Pensando…</em>":""}${m.t&&!(A.busy&&k===A.msgs.length-1)?`<button class="sv" onclick="saveAI(${k})">Guardar no diário</button>`:""}</div>`).join(""):`<span class="cap">Estudar com IA</span><h2>Vamos estudar ${esc(r)}</h2><p class="sub">Escolha um atalho ou escreva sua pergunta. As respostas vêm de uma IA e podem errar: confira sempre na sua Bíblia.</p><div class="areas">${chips}</div>`;
+ov.innerHTML=`<div class="ov"><div class="ovtop"><button class="ib" onclick="closeAI()" aria-label="Voltar">×</button><div class="aihead"><span class="cap">Estudar com IA</span><b>${esc(r)}</b></div></div><div class="ovbody" id="aib">${body}</div><div>${A.msgs.length?`<div class="qc">${chips}</div>`:""}<div class="aiin"><input id="aq" placeholder="Pergunte sobre este capítulo" onkeydown="if(event.key==='Enter')askAI()"><button onclick="askAI()" aria-label="Enviar">↑</button></div></div></div>`;
+const b=document.getElementById("aib");if(b)b.scrollTop=b.scrollHeight}
 function startP(){const a=[];["words","verses","chars","apps"].forEach(k=>S[k].forEach(x=>a.push({k,x})));if(!a.length){toast("Anote algo em uma lição primeiro");return}
 a.sort(()=>Math.random()-.5);P={c:a.slice(0,5),i:0,show:0,ok:0,xp:0,fx:0};drawOv()}
 function pans(ok){if(ok){P.ok++;P.xp+=5;S.xp+=5;sound()}P.i++;P.show=0;if(P.i===P.c.length){P.xp+=10;S.xp+=10;S.prac[today()]=(S.prac[today()]||0)+P.c.length;save();sound(true);setTimeout(()=>sparks(innerWidth/2,innerHeight/3,36),50)}drawOv()}
@@ -419,7 +452,7 @@ const IC={trilha:'<circle cx="12" cy="14" r="4"/><path d="M12 4v3M4.5 8.5l2 2M19
 function render(){
 if(openU===null)openU={};
 const rt=readToday()>0;
-let h=`<header class="hd"><div class="who"><div class="av">${esc((S.name||"T").slice(0,1).toUpperCase())}</div><div><span class="cap">Bem-vinda de volta</span><b>${S.name?esc(S.name):"Trilha Bíblica"}</b></div></div><div class="chips"><span class="chip ${rt?"hot":""}">${SUN}${streak()}</span><span class="chip">${S.xp} XP</span></div></header>`;
+let h=`<header class="hd"><div class="who">${LOGO(42)}<div><b>Prossigo</b><span class="cap">Filipenses 3.14</span></div></div><div class="chips"><span class="chip ${rt?"hot":""}">${SUN}${streak()}</span><span class="chip">${S.xp} XP</span></div></header>`;
 if(tab==="trilha"){
 const hr=new Date().getHours(),g=hr<12?"Bom dia":hr<18?"Boa tarde":"Boa noite";
 const dd0=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
@@ -430,13 +463,13 @@ const ia=tr?trIdx(tr):[],lockd=tr?new Date()<stDate(tr):false,c0=ia.find(i=>!S.d
 if(tr)h+=bento(tr,ia,c0,lockd);
 h+=calendar();
 h+=trailTabs(tr);
-if(!tr)h+=`<div class="card center" style="margin-top:10px"><div><span style="color:var(--ac)">${MARK(64)}</span></div><h2 class="pg" style="margin-top:8px">Monte a sua trilha</h2><p style="color:var(--mu);margin:0 0 16px;font-weight:500">Escolha o que quer estudar (um livro, um grupo ou vários) e o ritmo de leitura. O app cria o caminho para você.</p><button class="btn" onclick="newTrail()">Criar minha primeira trilha</button></div>`;
+if(!tr)h+=`<div class="card center" style="margin-top:10px"><div>${LOGO(72)}</div><h2 class="pg" style="margin-top:8px">Monte a sua trilha</h2><p style="color:var(--mu);margin:0 0 16px;font-weight:500">Escolha o que quer estudar (um livro, um grupo ou vários) e o ritmo de leitura. O app cria o caminho para você.</p><button class="btn" onclick="newTrail()">Criar minha primeira trilha</button></div>`;
 else{h+=planCard(tr);h+=`<div class="road"><div class="rh"><b>Mapa da trilha</b><span>Toque em um ponto</span></div>${mapHTML(tr,c0,lockd)}</div>`}
 }
 else if(tab==="est")h+=estante();
 else if(tab==="prac"){
 const n=S.words.length+S.verses.length+S.chars.length+S.apps.length;
-h+=`<h2 class="pg">Praticar</h2><div class="card center"><div style="color:var(--sun)"><span style="color:var(--ac)">${MARK(56)}</span></div><p style="margin:10px 0 16px;color:var(--mu)">${n?"Revise 5 anotações sorteadas e ganhe XP. Revisar é o que faz tudo ficar na memória.":"Quando você anotar algo nas leituras, poderá praticar aqui."}</p><button class="btn g" onclick="startP()">Começar prática</button></div><div class="st3"><div><b>${S.words.length}</b><small>palavras</small></div><div><b>${S.verses.length}</b><small>versículos</small></div><div><b>${S.chars.length}</b><small>pessoas</small></div><div><b>${S.apps.length}</b><small>aplicar</small></div></div>`;
+h+=`<h2 class="pg">Praticar</h2><div class="card center"><div style="color:var(--sun)">${LOGO(60)}</div><p style="margin:10px 0 16px;color:var(--mu)">${n?"Revise 5 anotações sorteadas e ganhe XP. Revisar é o que faz tudo ficar na memória.":"Quando você anotar algo nas leituras, poderá praticar aqui."}</p><button class="btn g" onclick="startP()">Começar prática</button></div><div class="st3"><div><b>${S.words.length}</b><small>palavras</small></div><div><b>${S.verses.length}</b><small>versículos</small></div><div><b>${S.chars.length}</b><small>pessoas</small></div><div><b>${S.apps.length}</b><small>aplicar</small></div></div>`;
 }
 else if(tab==="metas"){
 const q=[["Ler 1 capítulo",readToday(),1],["Fazer 2 anotações",notesToday(),2],["Praticar 5 cartões",S.prac[today()]||0,5]],m=marks();
@@ -451,6 +484,7 @@ document.getElementById("app").innerHTML=h;
 document.getElementById("nav").innerHTML=[["trilha","Hoje"],["est","Estante"],["prac","Praticar"],["metas","Metas"],["dia","Diário"]].map(t=>`<button class="${tab===t[0]?"on":""}" onclick="T('${t[0]}')"><svg viewBox="0 0 24 24">${IC[t[0]]}</svg>${t[1]}</button>`).join("");
 }
 render();
+if(typeof claude!=="undefined"&&claude&&claude.use){try{claude.use("sample").then(function(x){if(x){AI=x;render()}}).catch(function(){})}catch(e){}}
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(function(){});
 </script>
 </body>
